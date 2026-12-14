@@ -59,20 +59,23 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--sea); }
 .act img { border-radius: 8px; width: 100%; }
 .act:nth-child(even) img { order: 2; }
 
-.carousel { padding-bottom: 40px; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.controls[hidden] { display: none; }
-.controls button { font: 600 1rem var(--body); color: var(--night); background: #fff; border: 2px solid var(--night); border-radius: 999px; padding: 6px 18px; min-width: 100px; cursor: pointer; }
-.controls button:hover { background: var(--salt); }
-.picks { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-.controls .picks button { min-width: 0; border-color: #d5dde2; }
-.controls .picks button[aria-current="true"] { background: var(--night); border-color: var(--night); color: #fff; }
+/* Band carousel: big tiles with an arrow either side */
+.carousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 16px; align-items: center; padding-bottom: 24px; }
+.slides { grid-column: 2; grid-row: 1; }
+.carousel .act { background: var(--night); color: #fff; border: 0; border-radius: 16px; overflow: hidden; margin-bottom: 24px; padding: 0; gap: 0; grid-template-columns: 3fr 2fr; }
+.carousel .act img { order: 0; border-radius: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: 4 / 3; object-fit: contain; }
+.carousel .act > div { padding: 32px; }
+.carousel .act a { color: var(--sun); }
+.arrow { grid-row: 1; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--sun); color: var(--night); font: 700 2rem/1 var(--body); padding: 0 0 5px; cursor: pointer; }
+.arrow[hidden] { display: none; }
+.arrow.prev { grid-column: 1; }
+.arrow.next { grid-column: 3; }
+.status { grid-column: 2; margin: 8px 0 0; min-height: 1.6em; text-align: center; font-size: 1rem; }
 
 /* All slides share one spot, so the page doesn't jump as they change */
-.ready .slides { display: grid; }
-.ready .act { grid-area: 1 / 1; align-content: start; visibility: hidden; opacity: 0; border: 0; }
-.ready .act.active { visibility: visible; opacity: 1; transition: opacity .6s; }
-.ready .act img { order: 0; aspect-ratio: 4 / 3; object-fit: contain; background: var(--salt); }
+.ready .slides { display: grid; overflow: hidden; border-radius: 16px; cursor: pointer; }
+.ready .act { grid-area: 1 / 1; visibility: hidden; margin: 0; }
+.ready .act.active { visibility: visible; }
 
 .split { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: start; padding-bottom: 40px; }
 .prices { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 1.3rem; }
@@ -97,10 +100,18 @@ footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .hero-grid, .trio, .act, .split { grid-template-columns: 1fr; }
   .act:nth-child(even) img { order: 0; }
   dl div { grid-template-columns: 1fr; gap: 0; }
+  .carousel { position: relative; grid-template-columns: minmax(0, 1fr); }
+  .slides, .status { grid-column: 1; }
+  .carousel .act { grid-template-columns: 1fr; align-content: start; }
+  .carousel .act img { height: auto; }
+  .carousel .act > div { padding: 20px; }
+  /* Arrows sit over the sides of the photo */
+  .arrow { position: absolute; z-index: 1; top: calc((100vw - 32px) * .375); transform: translateY(-50%); width: 44px; height: 44px; }
+  .arrow.prev { left: 8px; }
+  .arrow.next { right: 8px; }
   nav { order: 3; width: 100%; margin-left: 0; font-size: 1rem; }
   .bar .button { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ready .act.active { transition: none; }
 }
