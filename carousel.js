@@ -6,7 +6,8 @@ const carousel = document.querySelector('.carousel');
 const track = carousel.querySelector('.slides');
 const slides = [...track.querySelectorAll('.act')];
 const arrows = [...carousel.querySelectorAll('.arrow')];
-const status = carousel.querySelector('.status');
+const barRow = carousel.querySelector('.bars');
+const bars = [...barRow.children];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 let current = 0;
@@ -23,6 +24,7 @@ function show(index, direction = 0) {
   slides.forEach(slide => slide.getAnimations().forEach(a => a.cancel()));
   slides.forEach(slide => slide.classList.toggle('active', slide === arriving));
   current = next;
+  bars.forEach((bar, i) => bar.setAttribute('aria-current', i === next));
 
   if (direction && !calm.matches && leaving !== arriving) {
     const timing = { duration: SLIDE_MS, easing: 'ease-in-out' };
@@ -34,7 +36,6 @@ function show(index, direction = 0) {
 
 function schedule() {
   clearTimeout(timer);
-  status.textContent = playing ? '' : 'Paused. Tap or click the tile to play.';
   track.setAttribute('aria-live', playing ? 'off' : 'polite');
   if (playing && !document.hidden) {
     timer = setTimeout(() => { show(current + 1, 1); schedule(); }, SECONDS * 1000);
@@ -46,6 +47,12 @@ function step(direction) { show(current + direction, direction); pause(); }
 
 arrows[0].addEventListener('click', () => step(-1));
 arrows[1].addEventListener('click', () => step(1));
+
+// Each bar jumps to its band
+bars.forEach((bar, i) => bar.addEventListener('click', () => {
+  show(i, Math.sign(i - current));
+  pause();
+}));
 
 // Clicking a tile pauses; clicking it again plays. Links just pause.
 track.addEventListener('click', e => {
@@ -79,6 +86,7 @@ document.addEventListener('visibilitychange', schedule);
 window.addEventListener('hashchange', showFromAddress);
 
 carousel.classList.add('ready');
+barRow.hidden = false;
 arrows.forEach(arrow => { arrow.hidden = false; });
 show(0);
 schedule();
