@@ -70,7 +70,14 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--sea); }
 .arrow[hidden] { display: none; }
 .arrow.prev { grid-column: 1; }
 .arrow.next { grid-column: 3; }
-.status { grid-column: 2; margin: 8px 0 0; min-height: 1.6em; text-align: center; font-size: 1rem; }
+
+/* Position bars: the button is taller than the bar so it is easy to tap */
+.bars { grid-column: 2; display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.bars[hidden] { display: none; }
+.bars button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; transition: width .3s; }
+.bars button::before { content: ""; display: block; height: 5px; border-radius: 3px; background: #c3ced6; }
+.bars button[aria-current="true"] { width: 52px; }
+.bars button[aria-current="true"]::before { background: var(--sea); }
 
 /* All slides share one spot, so the page doesn't jump as they change */
 .ready .slides { display: grid; overflow: hidden; border-radius: 16px; cursor: pointer; }
@@ -101,7 +108,7 @@ footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .act:nth-child(even) img { order: 0; }
   dl div { grid-template-columns: 1fr; gap: 0; }
   .carousel { position: relative; grid-template-columns: minmax(0, 1fr); }
-  .slides, .status { grid-column: 1; }
+  .slides, .bars { grid-column: 1; }
   .carousel .act { grid-template-columns: 1fr; align-content: start; }
   .carousel .act img { height: auto; }
   .carousel .act > div { padding: 20px; }
@@ -113,5 +120,6 @@ footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .bar .button { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bars button { transition: none; }
   html { scroll-behavior: auto; }
 }
