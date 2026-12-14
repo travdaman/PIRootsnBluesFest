@@ -51,9 +51,10 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--sea); }
 .lineup a:hover { color: var(--sea); }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 
-.page-head { background: var(--night); color: #fff; padding: 40px 0; margin-bottom: 40px; }
-.page-head h1 { margin: 0; }
-.page-head p { margin: 8px 0 0; }
+.page-head { background: var(--night); color: #fff; padding: 14px 0; margin-bottom: 24px; }
+.page-head .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+.page-head h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.page-head p { margin: 0; font-size: 1rem; }
 
 .act { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 32px 0; border-bottom: 1px solid #d5dde2; }
 .act img { border-radius: 8px; width: 100%; }
