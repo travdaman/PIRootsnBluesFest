@@ -1,0 +1,52 @@
+name: Deploy to hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also lets you run it from the Actions tab
+
+# Never run two uploads at once
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Read deploy.config
+        id: config
+        run: |
+          set -a; . ./deploy.config; set +a
+          echo "server=$FTP_SERVER" >> "$GITHUB_OUTPUT"
+          echo "protocol=$FTP_PROTOCOL" >> "$GITHUB_OUTPUT"
+          echo "port=$FTP_PORT" >> "$GITHUB_OUTPUT"
+          echo "dir=$FTP_DIR" >> "$GITHUB_OUTPUT"
+          if [ "$FTP_SERVER" = "ftp.example.com" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::deploy.config still has the placeholder FTP_SERVER, so nothing was uploaded."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the site
+        if: steps.config.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ steps.config.outputs.server }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ steps.config.outputs.protocol }}
+          port: ${{ steps.config.outputs.port }}
+          server-dir: ${{ steps.config.outputs.dir }}
+          # Files that stay in GitHub and are not uploaded
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .gitignore
+            deploy.config
+            README.md
