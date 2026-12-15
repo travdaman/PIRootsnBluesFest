@@ -94,6 +94,7 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--sea); }
 .qr img { width: 220px; margin-inline: auto; }
 .wide { width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; margin-bottom: 40px; }
 .graze { max-width: 260px; margin-inline: auto; }
+.split + .wide { margin-top: 40px; }
 
 dl { margin: 0 0 40px; }
 dl div { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d5dde2; }
