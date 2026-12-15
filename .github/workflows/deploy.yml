@@ -27,8 +27,8 @@ jobs:
           # ftp, ftps (recommended) or ftps-legacy
           protocol: ftps
           port: 21
-          # The root folder you land in when you log in over FTP
-          server-dir: ./
+          # The folder your domain serves. Must end with a slash.
+          server-dir: public_html/
           # Files that stay in GitHub and are not uploaded
           exclude: |
             **/.git*
