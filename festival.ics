@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PIRootsnBluesFest//EN
+BEGIN:VEVENT
+UID:roots-blues-2027@pirootsnbluesfest
+DTSTAMP:20261214T000000Z
+DTSTART:20270116T050000Z
+DTEND:20270116T100000Z
+SUMMARY:Phillip Island Roots and Blues Festival
+LOCATION:Newhaven College\, 1770 Phillip Island Road\, Phillip Island
+URL:https://travdaman.github.io/PIRootsnBluesFest/
+END:VEVENT
+END:VCALENDAR
