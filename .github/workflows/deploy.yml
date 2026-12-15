@@ -19,15 +19,20 @@ jobs:
 
       - name: Read deploy.config
         id: config
+        env:
+          SECRET_SERVER: ${{ secrets.FTP_SERVER }}
         run: |
           set -a; . ./deploy.config; set +a
-          echo "server=$FTP_SERVER" >> "$GITHUB_OUTPUT"
+          # An FTP_SERVER secret, if you have one, wins over deploy.config
+          if [ -n "$SECRET_SERVER" ]; then FTP_SERVER="$SECRET_SERVER"; fi
           echo "protocol=$FTP_PROTOCOL" >> "$GITHUB_OUTPUT"
           echo "port=$FTP_PORT" >> "$GITHUB_OUTPUT"
           echo "dir=$FTP_DIR" >> "$GITHUB_OUTPUT"
+          echo "::add-mask::$FTP_SERVER"
+          echo "server=$FTP_SERVER" >> "$GITHUB_OUTPUT"
           if [ "$FTP_SERVER" = "ftp.example.com" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::deploy.config still has the placeholder FTP_SERVER, so nothing was uploaded."
+            echo "::warning::no FTP server is set (add an FTP_SERVER secret or edit deploy.config), so nothing was uploaded."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
