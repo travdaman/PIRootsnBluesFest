@@ -79,7 +79,7 @@ track.addEventListener('touchend', e => {
   if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1);
 });
 
-// Links such as music.html#akey-amy open on that band and stay there
+// Links such as music.html#akey open on that band and stay there
 function showFromAddress() {
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   if (index >= 0) { show(index); pause(); }
