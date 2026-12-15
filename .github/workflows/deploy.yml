@@ -23,7 +23,63 @@ jobs:
         if: github.ref_name != 'main'
         run: sed -i 's|<meta charset="utf-8">|&\n  <meta name="robots" content="noindex">|' *.html
 
+      # The host sometimes times out on login, so try up to three times
       - name: Upload the site
+        id: try1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          # Host, username and password come from the repository secrets
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # ftp, ftps (recommended) or ftps-legacy
+          protocol: ftps
+          port: 21
+          # The folder your domain serves. Must end with a slash.
+          server-dir: ${{ github.ref_name == 'main' && 'public_html/' || 'public_html/preview/' }}
+          # Files that stay in GitHub and are not uploaded
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .gitignore
+            README.md
+
+      - name: Wait a minute
+        if: steps.try1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload the site (try 2)
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          # Host, username and password come from the repository secrets
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # ftp, ftps (recommended) or ftps-legacy
+          protocol: ftps
+          port: 21
+          # The folder your domain serves. Must end with a slash.
+          server-dir: ${{ github.ref_name == 'main' && 'public_html/' || 'public_html/preview/' }}
+          # Files that stay in GitHub and are not uploaded
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .gitignore
+            README.md
+
+      - name: Wait a minute
+        if: steps.try2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload the site (try 3)
+        id: try3
+        if: steps.try2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           # Host, username and password come from the repository secrets
