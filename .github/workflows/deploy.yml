@@ -1,13 +1,15 @@
 name: Deploy to hosting
 
+# main    -> the live site (public_html/)
+# website -> the preview of the new design (public_html/preview/)
 on:
   push:
-    branches: [main]
-  workflow_dispatch: # also lets you run it from the Actions tab
+    branches: [main, website]
+  workflow_dispatch: # also lets you run it from the Actions tab (pick the branch)
 
-# Never run two uploads at once
+# Never run two uploads of the same branch at once
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -16,6 +18,10 @@ jobs:
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
+
+      - name: Keep the preview out of search engines
+        if: github.ref_name != 'main'
+        run: sed -i 's|<meta charset="utf-8">|&\n  <meta name="robots" content="noindex">|' *.html
 
       - name: Upload the site
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -28,7 +34,7 @@ jobs:
           protocol: ftps
           port: 21
           # The folder your domain serves. Must end with a slash.
-          server-dir: public_html/
+          server-dir: ${{ github.ref_name == 'main' && 'public_html/' || 'public_html/preview/' }}
           # Files that stay in GitHub and are not uploaded
           exclude: |
             **/.git*
