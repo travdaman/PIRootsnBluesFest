@@ -40,6 +40,7 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--sea); }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
 .hero p { margin: 0; }
 .hero .when { font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--sun); }
+.nowrap { white-space: nowrap; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .poster { border-radius: 8px; box-shadow: 0 18px 40px rgb(0 0 0 / .35); justify-self: center; max-height: 600px; width: auto; }
 
@@ -104,10 +105,8 @@ footer { border-top: 4px solid var(--night); padding: 32px 16px; text-align: cen
 footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
 .sponsors img { max-height: 80px; width: auto; }
 
-@media (max-width: 720px) {
-  .hero-grid, .trio, .act, .split { grid-template-columns: 1fr; }
-  .act:nth-child(even) img { order: 0; }
-  dl div { grid-template-columns: 1fr; gap: 0; }
+/* Tablets and phones: photo above the text on each band tile */
+@media (max-width: 900px) {
   .carousel { position: relative; grid-template-columns: minmax(0, 1fr); }
   .slides, .bars { grid-column: 1; }
   .carousel .act { grid-template-columns: 1fr; align-content: start; }
@@ -117,6 +116,11 @@ footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .arrow { position: absolute; z-index: 1; top: calc((100vw - 32px) * .375); transform: translateY(-50%); width: 44px; height: 44px; }
   .arrow.prev { left: 8px; }
   .arrow.next { right: 8px; }
+}
+@media (max-width: 720px) {
+  .hero-grid, .trio, .act, .split { grid-template-columns: 1fr; }
+  .act:nth-child(even) img { order: 0; }
+  dl div { grid-template-columns: 1fr; gap: 0; }
   nav { order: 3; width: 100%; margin-left: 0; font-size: 1rem; }
   .bar .button { margin-left: auto; }
 }
