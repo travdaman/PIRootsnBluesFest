@@ -1,5 +1,6 @@
 // Band carousel. Without JavaScript the bands simply show as a list of tiles.
-const SECONDS = 7;   // how long each band stays on screen
+const FIRST_SECONDS = 3; // the first change comes sooner, so people see it moves by itself
+const SECONDS = 5;       // how long each band stays on screen after that
 const SLIDE_MS = 700; // how long the slide takes
 
 const carousel = document.querySelector('.carousel');
@@ -13,6 +14,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let playing = !calm.matches;
 let timer;
+let changed = false; // becomes true after the first automatic change
 
 // direction: 1 slides in from the right, -1 from the left, 0 just swaps
 function show(index, direction = 0) {
@@ -38,7 +40,8 @@ function schedule() {
   clearTimeout(timer);
   track.setAttribute('aria-live', playing ? 'off' : 'polite');
   if (playing && !document.hidden) {
-    timer = setTimeout(() => { show(current + 1, 1); schedule(); }, SECONDS * 1000);
+    const wait = changed ? SECONDS : FIRST_SECONDS;
+    timer = setTimeout(() => { changed = true; show(current + 1, 1); schedule(); }, wait * 1000);
   }
 }
 
