@@ -17,41 +17,22 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
-      - name: Read deploy.config
-        id: config
-        env:
-          SECRET_SERVER: ${{ secrets.FTP_SERVER }}
-        run: |
-          set -a; . ./deploy.config; set +a
-          # An FTP_SERVER secret, if you have one, wins over deploy.config
-          if [ -n "$SECRET_SERVER" ]; then FTP_SERVER="$SECRET_SERVER"; fi
-          echo "protocol=$FTP_PROTOCOL" >> "$GITHUB_OUTPUT"
-          echo "port=$FTP_PORT" >> "$GITHUB_OUTPUT"
-          echo "dir=$FTP_DIR" >> "$GITHUB_OUTPUT"
-          echo "::add-mask::$FTP_SERVER"
-          echo "server=$FTP_SERVER" >> "$GITHUB_OUTPUT"
-          if [ "$FTP_SERVER" = "ftp.example.com" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::no FTP server is set (add an FTP_SERVER secret or edit deploy.config), so nothing was uploaded."
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Upload the site
-        if: steps.config.outputs.ready == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ steps.config.outputs.server }}
+          # Host, username and password come from the repository secrets
+          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ steps.config.outputs.protocol }}
-          port: ${{ steps.config.outputs.port }}
-          server-dir: ${{ steps.config.outputs.dir }}
+          # ftp, ftps (recommended) or ftps-legacy
+          protocol: ftps
+          port: 21
+          # The root folder you land in when you log in over FTP
+          server-dir: ./
           # Files that stay in GitHub and are not uploaded
           exclude: |
             **/.git*
             **/.git*/**
             .github/**
             .gitignore
-            deploy.config
             README.md
