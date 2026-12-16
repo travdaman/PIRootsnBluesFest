@@ -15,7 +15,7 @@ body {
 img { max-width: 100%; height: auto; }
 a { color: var(--accent); }
 
-header { text-align: center; padding: 16px; }
+header { text-align: center; padding: 16px; background: #fff; }
 .logo { width: 280px; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
 nav a { text-decoration: none; font-weight: 600; color: var(--ink); }
