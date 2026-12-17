@@ -129,3 +129,8 @@ footer h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .bars button { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Social media buttons in the footer */
+.social { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0; }
+.social a { display: inline-flex; align-items: center; gap: 8px; background: var(--night); color: #fff; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 999px; }
+.social a:hover { filter: brightness(1.2); }
