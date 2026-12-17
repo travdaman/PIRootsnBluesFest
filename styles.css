@@ -16,7 +16,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--accent); }
 
 header { text-align: center; padding: 16px; background: #fff; }
-.logo { width: 280px; }
+.logo { width: 160px; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
 nav a { text-decoration: none; font-weight: 600; color: var(--ink); }
 nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
@@ -56,3 +56,5 @@ footer img { max-height: 80px; width: auto; }
 .social { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0; }
 .social a { display: inline-flex; align-items: center; gap: 8px; background: var(--accent, #b4472e); color: #fff; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 999px; }
 .social a:hover { filter: brightness(1.2); }
+
+.credit { flex-basis: 100%; margin: 0; font-size: .9rem; text-align: center; }
