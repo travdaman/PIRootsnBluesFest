@@ -51,3 +51,8 @@ footer {
   background: #fff;
 }
 footer img { max-height: 80px; width: auto; }
+
+/* Social media buttons in the footer */
+.social { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0; }
+.social a { display: inline-flex; align-items: center; gap: 8px; background: var(--accent, #b4472e); color: #fff; font-weight: 700; text-decoration: none; padding: 10px 22px; border-radius: 999px; }
+.social a:hover { filter: brightness(1.2); }
